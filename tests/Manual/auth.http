@@ -39,4 +39,12 @@ Authorization: Bearer {{accessToken}}
 GET {{endpoint}}/auth/users HTTP/1.1
 Authorization: Bearer {{accessToken}}
 
+###
+@cookieValue = {{login.response.headers.Set-Cookie}}
+
+POST {{endpoint}}/auth/refresh HTTP/1.1
+Cookie: {{cookieValue}}
+
+POST {{endpoint}}/auth/logout HTTP/1.1
+Cookie: {{cookieValue}}
 
