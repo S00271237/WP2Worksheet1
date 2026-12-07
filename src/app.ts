@@ -14,7 +14,7 @@ import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './config/swagger';
 import  cors  from "cors";
 import { errorHandler } from "./middleware/error.middleware";
-
+import cookieParser from "cookie-parser";
 import authRoutes from './routes/auth';
  
 
@@ -66,11 +66,14 @@ const startServer = async () => {
 
 startServer();
 
-
+app.use(cors( {origin: env.corsOrigin,   
+    credentials: true}))
 app.use(express.json());
+app.use(cookieParser());
 app.use(middleware, carRoutes);
 app.use(authenticateKey);
-app.use(cors());
+
+
 
 app.use('/api/v1/auth', authRoutes);
 
